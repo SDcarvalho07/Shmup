@@ -1,24 +1,28 @@
 package com.entra21.shooterup.entities;
 
-import java.awt.*;
+import com.badlogic.gdx.graphics.g2d.SpriteBatch;
+import com.badlogic.gdx.math.Rectangle;
+import com.badlogic.gdx.math.Vector2;
 
 public abstract class Entity {
-    public int height, width;
-    public float x, y;
-    public float speed;
-    public int heart;
+    protected float height, width;
+    protected Vector2 position;
+    protected Vector2 velocity;
+    protected Rectangle bounds;
+    protected boolean alive;
 
-    public Entity(int height, int width, float x, float y, float speed, int heart) {
+    public Entity(int height, int width, float x, float y, float speed, boolean alive) {
+        this.position = new Vector2(x, y);
         this.height = height;
         this.width = width;
-        this.x = x;
-        this.y = y;
-        this.speed = speed;
-        this.heart = heart;
+        this.velocity = new Vector2();;
+        this.alive = alive;
+        this.bounds = new Rectangle(x, y, width, height);
     }
 
-    public void update(float delta) {}
-    public Rectangle getBounds() {
-        return new Rectangle((int) x, (int) y, height, width);
-    }
+    public abstract void update(float delta);
+    public abstract void render (SpriteBatch batch);
+    public abstract void dispose();
+    public Vector2 getPosition() { return position; }
+    public Rectangle getBounds() { return bounds; }
 }

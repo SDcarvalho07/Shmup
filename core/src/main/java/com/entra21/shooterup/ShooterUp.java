@@ -1,32 +1,37 @@
 package com.entra21.shooterup;
 
-import com.badlogic.gdx.ApplicationAdapter;
-import com.badlogic.gdx.graphics.Texture;
+import com.badlogic.gdx.Game;
 import com.badlogic.gdx.graphics.g2d.SpriteBatch;
-import com.badlogic.gdx.utils.ScreenUtils;
+import com.entra21.shooterup.managers.AssetManager;
+import com.entra21.shooterup.screens.MenuScreen;
 
-/** {@link com.badlogic.gdx.ApplicationListener} implementation shared by all platforms. */
-public class ShooterUp extends ApplicationAdapter {
+public class ShooterUp extends Game {
+
     private SpriteBatch batch;
-    private Texture image;
+    private AssetManager assets;
 
     @Override
     public void create() {
         batch = new SpriteBatch();
-        image = new Texture("libgdx.png");
-    }
+        assets = new AssetManager();
+        assets.load();
 
-    @Override
-    public void render() {
-        ScreenUtils.clear(0.15f, 0.15f, 0.2f, 1f);
-        batch.begin();
-        batch.draw(image, 140, 210);
-        batch.end();
+        // Começa no menu
+        setScreen(new MenuScreen(this, batch, assets));
     }
 
     @Override
     public void dispose() {
-        batch.dispose();
-        image.dispose();
+        if (batch != null) batch.dispose();
+        if (assets != null) assets.dispose();
+        super.dispose();
+    }
+
+    public SpriteBatch getBatch(){
+        return batch;
+    }
+
+    public  AssetManager getAssets() {
+        return assets;
     }
 }
